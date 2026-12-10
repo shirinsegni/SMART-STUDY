@@ -1,103 +1,176 @@
-# SMART STUDY MEDIA
+# 🎓 SMART STUDY MEDIA
 
-One course, every format, for every student.
-Import a video, audio, PDF, image or text and get:
+### One course. Multiple formats. Smarter learning.
 
-- the **text with timestamps** (click a passage to jump to that minute / page),
-- a **study sheet** (key points linked to their source),
-- a **voice** that reads the sheet (French, English, Arabic),
-- a **quiz** with corrections that point back to the course,
-- an **offline "light pack"** (one small HTML file) for slow internet.
+SMART STUDY MEDIA is an educational web application designed to transform learning materials into interactive study resources.
 
-Interface in **French, English and Arabic** (right-to-left), light/dark theme, text size.
+Import a video, audio file, PDF, image, or text and turn it into a complete learning experience.
 
-## What is new in v2
+## ✨ Key Features
 
-| | v1 (single HTML file) | v2 (this project) |
+- **Timestamped Transcription:** Convert course materials into organized text with timestamps and source navigation.
+- **Smart Study Sheets:** Generate structured summaries highlighting important concepts.
+- **Text-to-Speech:** Listen to your study sheets in French, English, or Arabic.
+- **Interactive Quizzes:** Test your knowledge with automatically generated questions and corrections.
+- **Offline Learning:** Export lightweight HTML study packs for offline access.
+- **Multilingual Interface:** French, English, and Arabic with RTL support.
+- **Personal Library:** Organize and access your courses through your account.
+- **Modern Interface:** Light and dark themes with adjustable text size.
+
+## 🚀 What's New in Version 2?
+
+Version 2 introduces a new server-based architecture and several improvements.
+
+| Feature | Version 1 | Version 2 |
 |---|---|---|
-| Storage | browser only (IndexedDB) | **MongoDB** (courses) + **GridFS** (your uploaded files) |
-| Accounts | none | register / login, one library per user, works on every device |
-| Video/audio/PDF | loaded fully in memory | **streamed from the server with HTTP Range** (seek instantly, big files OK) |
-| AI | only inside Claude | **Claude on the server** (key never reaches the browser) + image OCR; falls back to a much better built-in generator |
-| Built-in generator | random blanks, silly wrong answers | blanks real key terms (acronyms, names, nouns); wrong answers match gender, number and kind; covers every part of the course |
-| Security | n/a | bcrypt passwords, httpOnly cookie sessions, rate limits, CSP, origin check, strict validation |
+| Storage | Browser (IndexedDB) | MongoDB + GridFS |
+| User accounts | Not available | Register / Login |
+| File handling | In-memory | Server streaming |
+| Course management | Local storage | Personal cloud library |
+| AI processing | Client-side | Server-side integration |
+| Security | Basic | Authentication, validation and rate limiting |
 
-## Requirements
+## 🛠️ Technologies Used
 
-- **Node.js 18 or newer**
-- **MongoDB** (pick one):
-  - Docker: `docker compose up -d` (uses the included `docker-compose.yml`)
-  - Local install: https://www.mongodb.com/docs/manual/installation/
-  - Free cloud: MongoDB Atlas, then put its connection string in `MONGODB_URI`
+**Frontend**
+- HTML5
+- CSS3
+- JavaScript
 
-## Run it
+**Backend**
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- GridFS
+
+**Additional Technologies**
+- JWT
+- bcrypt
+- HTTP Range Requests
+- Text-to-Speech
+- PDF.js
+
+## 📋 Requirements
+
+Before running the project, make sure you have:
+
+- Node.js 18 or newer
+- MongoDB (local installation, Docker, or MongoDB Atlas)
+- npm
+
+## ⚙️ Installation & Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/shirinsegni/SMART-STUDY.git
+```
+
+### 2. Open the project folder
+
+```bash
+cd SMART-STUDY
+```
+
+### 3. Install dependencies
 
 ```bash
 npm install
-cp .env.example .env        # on Windows: copy .env.example .env
-# edit .env: set JWT_SECRET (and optionally ANTHROPIC_API_KEY)
-npm start
 ```
 
-Open **http://localhost:3000**, create an account, then click
-"Try a sample course" to see everything working.
+### 4. Configure environment variables
 
-Generate a JWT secret:
+Create your `.env` file using the example:
+
+**Windows PowerShell:**
+```powershell
+Copy-Item .env.example .env
+```
+
+Edit `.env` and configure your MongoDB connection and JWT secret.
+
+Example:
+
+```env
+PORT=3000
+MONGODB_URI=mongodb://127.0.0.1:27017/smart_study_media
+JWT_SECRET=your_private_secret
+```
+
+Never upload your real `.env` file or private API keys to GitHub.
+
+### 5. Start MongoDB
+
+If you are using Docker:
 
 ```bash
-node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+docker compose up -d
 ```
 
-## Use Claude for better sheets and quizzes (optional)
+If you use MongoDB Atlas, configure your connection string in `.env`.
 
-Put your key in `.env`:
+### 6. Run the application
 
-```
-ANTHROPIC_API_KEY=sk-ant-...
-```
-
-Restart. The "Create sheets and quizzes with Claude" switch in the profile page is
-then enabled, and image / scanned-PDF text is read with OCR. If the model name is ever
-rejected, set `ANTHROPIC_MODEL` to a model available on your account.
-Without a key the app uses the built-in generator.
-
-## Project layout
-
-```
-server.js            Express API + MongoDB (Mongoose) + GridFS + Claude proxy
-public/index.html    page shell
-public/style.css     styles
-public/app.js        the whole front-end (views, quiz, text-to-speech, offline pack)
-.env.example         configuration template
-docker-compose.yml   local MongoDB
+```bash
+npm run dev
 ```
 
-## API (all under /api, cookie session)
+### 7. Open the application
 
-| Method | Path | Purpose |
-|---|---|---|
-| POST | /auth/register, /auth/login, /auth/logout | accounts |
-| GET | /me | current user + whether Claude is configured |
-| PUT | /me/settings | language, theme, text size, voice speed |
-| GET | /library | all subjects and courses of the user |
-| PUT | /subjects/:id | create/update a subject |
-| PUT | /courses/:id | create/update a course (text, sheet, quiz) |
-| PUT | /courses/:id/results | save quiz results |
-| PUT / GET | /courses/:id/file | upload (raw body) / stream (Range) the original file |
-| DELETE | /courses/:id, /data | delete one course / everything of the user |
-| POST | /ai/study, /ai/ocr | Claude: sheet + quiz, image text |
+Visit:
 
-## Deploying
+http://localhost:3000
 
-- Use HTTPS and set `COOKIE_SECURE=true`.
-- Behind a proxy set `TRUST_PROXY=1`.
-- Use a strong, private `JWT_SECRET` and a MongoDB user with a password
-  (never expose port 27017 to the internet).
-- Back up the `smart_study_media` database (courses **and** the `files.*` collections).
+Create an account and start exploring SMART STUDY MEDIA!
 
-## Troubleshooting
+## 📁 Project Structure
 
-- **"Cannot connect to MongoDB"**: start MongoDB (`docker compose up -d`) or fix `MONGODB_URI`.
-- **Everybody logged out after each restart**: set a real `JWT_SECRET` in `.env`.
-- **PDF page images do not show**: the PDF viewer loads pdf.js from cdnjs.cloudflare.com, so it needs internet once.
-- **Upload fails for a huge file**: raise `MAX_UPLOAD_MB` (and any proxy limit such as nginx `client_max_body_size`).
+```text
+SMART-STUDY/
+│
+├── server.js
+├── package.json
+├── package-lock.json
+├── docker-compose.yml
+├── .env.example
+│
+└── public/
+    ├── index.html
+    ├── style.css
+    └── app.js
+```
+
+## 🔐 Security
+
+SMART STUDY MEDIA includes several security mechanisms:
+
+- Password hashing with bcrypt.
+- HTTP-only cookie sessions.
+- Rate limiting.
+- Content Security Policy (CSP).
+- Origin validation.
+- Input validation.
+- Server-side protection of sensitive credentials.
+
+## 🌍 Future Improvements
+
+Potential improvements for future versions:
+
+- Advanced AI-powered learning recommendations.
+- More interactive learning activities.
+- Improved course organization.
+- Additional language support.
+- Enhanced offline capabilities.
+
+## 👩‍💻 Author
+
+**CHIFA BEN SALAH**
+
+Computer Engineering Student
+
+GitHub: [@shirinsegni](https://github.com/shirinsegni)
+
+## 📄 License
+
+This project is developed for educational purposes.
