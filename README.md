@@ -1,229 +1,146 @@
-# 🎓 SMART STUDY MEDIA
+# SMART STUDY MEDIA
 
-### One course. Multiple formats. Smarter learning.
+**Turn your course materials into organized and interactive study resources.**
 
-SMART STUDY MEDIA is an educational web application designed to transform learning materials into interactive study resources.
+SMART STUDY MEDIA is a web application designed to help students organize their courses and prepare for exams. It supports different learning materials and provides study sheets, quizzes, explanatory video scripts, and text-to-speech playback.
 
-Import a video, audio file, PDF, image, or text and turn it into a complete learning experience.
+## Table of Contents
 
----
+- [Overview](#overview)
+- [Features](#features)
+- [How It Works](#how-it-works)
+- [Technologies](#technologies)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Environment Variables](#environment-variables)
+- [Project Structure](#project-structure)
+- [API Endpoints](#api-endpoints)
+- [Security](#security)
+- [Limitations](#limitations)
+- [Future Improvements](#future-improvements)
+- [Author](#author)
+- [License](#license)
 
-## 📌 Table of Contents
+## Overview
 
-- [Project Overview](#-project-overview)
-- [Key Features](#-key-features)
-- [What's New in Version 2](#-whats-new-in-version-2)
-- [Project Objectives](#-project-objectives)
-- [How Does It Work?](#-how-does-it-work)
-- [System Architecture](#-system-architecture)
-- [Technologies Used](#-technologies-used)
-- [Requirements](#-requirements)
-- [Installation and Setup](#-installation-and-setup)
-- [Project Structure](#-project-structure)
-- [API Documentation](#-api-documentation)
-- [Security](#-security)
-- [Testing](#-testing)
-- [Future Improvements](#-future-improvements)
-- [Author](#-author)
-- [License](#-license)
+SMART STUDY MEDIA helps students transform course materials into structured revision resources.
 
----
+The application supports text, PDF documents, images, audio, and video files. Depending on the source material, it can organize course content into segments, generate revision sheets and quizzes, and prepare explanatory video scripts.
 
-## 📖 Project Overview
+The interface supports three languages:
 
-Students often use different tools to organize their courses, summarize information, and prepare for exams.
-
-SMART STUDY MEDIA aims to bring these activities together in one platform.
-
-The application transforms educational content into:
-
-- Organized text with timestamps.
-- Structured study sheets.
-- Audio lessons using text-to-speech.
-- Interactive quizzes with corrections.
-- Lightweight offline study packs.
-
-The main goal is to make studying easier, more organized, and accessible to different types of learners.
-
----
-
-## ✨ Key Features
-
-### 1. Multiple Learning Formats
-Import different types of educational content:
-- Video files
-- Audio files
-- PDF documents
-- Images
-- Text
-
-### 2. Timestamped Transcription
-Convert course materials into organized text with timestamps and source navigation.
-
-### 3. Smart Study Sheets
-Generate structured summaries highlighting important concepts and key information.
-
-### 4. Text-to-Speech
-Listen to study sheets in:
 - French
 - English
 - Arabic
 
-### 5. Interactive Quizzes
-Test your knowledge with automatically generated questions and corrections.
+## Features
 
-### 6. Offline Learning
-Export lightweight HTML study packs for offline access.
+### 1. Course Management
+- Import and organize course materials.
+- Create and manage subjects.
+- Store courses and uploaded files.
+- Save study progress and quiz results.
+- Manage personal application settings.
 
-### 7. Personal Library
-Create an account and organize your courses in a personal library.
+### 2. Multiple Learning Materials
+The application interface supports:
+- Text documents
+- PDF documents
+- Images
+- Audio files
+- Video files
+- Subtitle and transcript files
+
+### 3. Study Sheet Generation
+- Generate structured revision points.
+- Organize important course information.
+- Link study points to their original course segments.
+
+### 4. Interactive Quizzes
+- Generate multiple-choice questions.
+- Display answer explanations.
+- Link questions to course segments.
+- Save quiz results.
+
+### 5. Explanatory Video Scripts
+- Generate an educational script.
+- Organize explanations into scenes.
+- Display short points for each scene.
+- Provide narration text for each scene.
+
+### 6. Text-to-Speech
+- Read course content aloud.
+- Use the browser's speech synthesis functionality.
+- Adjust the reading speed.
+
+### 7. Optical Character Recognition (OCR)
+- Extract visible text from supported images.
+- Use Claude for image transcription when AI is configured.
+- Support OCR for PDF pages when the frontend requests it and the AI service is available.
 
 ### 8. Multilingual Interface
-The application supports French, English, and Arabic, including right-to-left text direction.
+- French
+- English
+- Arabic
 
-### 9. Customizable Interface
-- Light and dark themes.
-- Adjustable text size.
-- Voice speed settings.
+The application also provides theme, text-size, and speech-rate settings.
 
----
+### 9. Export
+- Export a lightweight standalone HTML study pack.
+- Include revision content and quiz material.
+- Provide text and voice-reading functionality.
 
-## 🚀 What's New in Version 2?
+## How It Works
 
-Version 2 introduces a server-based architecture and several improvements compared with the first version.
+The application follows this general workflow:
 
-| Feature | Version 1 | Version 2 |
-|---|---|---|
-| Storage | IndexedDB | MongoDB + GridFS |
-| User Accounts | Not available | Register / Login |
-| File Handling | In-memory | Server streaming |
-| Course Management | Browser storage | Personal library |
-| AI Processing | Client-side | Server-side integration |
-| Security | Basic | Authentication and validation |
+1. The student imports course material.
+2. The application processes the supported content.
+3. Course content is organized into segments and references.
+4. Study sheets and quizzes can be generated.
+5. An explanatory video script can be prepared.
+6. The student reviews the material and listens to the content.
+7. The student can export a lightweight study pack.
 
----
-
-## 🎯 Project Objectives
-
-The main objectives of SMART STUDY MEDIA are:
-
-- Simplify the learning process.
-- Reduce the time needed to prepare study materials.
-- Transform different educational formats into organized resources.
-- Provide interactive tools for self-assessment.
-- Support students with different learning preferences.
-- Make educational content more accessible.
-
----
-
-## 🧠 How Does It Work?
-
-SMART STUDY MEDIA follows a simple learning workflow:
-
-1. The user creates an account or logs in.
-2. The user imports a learning document.
-3. The application processes the uploaded content.
-4. The system organizes the course into readable text.
-5. A study sheet and quiz are generated.
-6. The user can listen to the study sheet.
-7. The user can complete quizzes and review corrections.
-8. Courses and results are saved in the personal library.
-
----
-
-## 🏗️ System Architecture
-
-The application is organized into three main layers.
-
-### 1. Frontend
-
-The frontend is responsible for:
-- Displaying the user interface.
-- Managing user interactions.
-- Displaying courses, summaries, and quizzes.
-- Handling language and theme settings.
-
-### 2. Backend
-
-The backend is responsible for:
-- User authentication.
-- Managing API requests.
-- Handling uploaded files.
-- Processing educational content.
-- Managing application logic.
-- Communicating with the database.
-
-### 3. Database
-
-MongoDB and GridFS are used to manage:
-- User information.
-- Courses and subjects.
-- Learning data.
-- Uploaded files.
-
-### Architecture Diagram
-
-```text
-                  USER
-                    |
-                    v
-          FRONTEND (HTML/CSS/JS)
-                    |
-              HTTP Requests
-                    |
-                    v
-           BACKEND (Node.js)
-              Express.js
-                    |
-             +------+------+
-             |             |
-             v             v
-          MongoDB        GridFS
-          Users          Uploaded
-          Courses        Files
-          Subjects
-```
-
----
-
-## 🛠️ Technologies Used
+## Technologies
 
 ### Frontend
 - HTML5
 - CSS3
 - JavaScript
+- PDF.js
+- Web Speech API
 
 ### Backend
 - Node.js
-- Express.js
-
-### Database
+- Express.js 5
 - MongoDB
 - Mongoose
 - GridFS
 
-### Security and Additional Technologies
-- bcrypt
-- JWT
-- HTTP-only Cookies
-- HTTP Range Requests
-- PDF.js
-- Text-to-Speech API
+### Artificial Intelligence
+- Anthropic Claude API
+- Local fallback generation when AI is unavailable
 
----
+### Security and Authentication
+- JSON Web Token (JWT)
+- bcryptjs
+- Helmet
+- Cookie Parser
+- Express Rate Limit
 
-## 📋 Requirements
+## Requirements
 
-Before running the project, make sure you have:
+Before installing the project, make sure you have:
 
-- Node.js 18 or newer.
-- npm.
-- MongoDB (local installation, Docker, or MongoDB Atlas).
-- A modern web browser.
+- Node.js 18 or later
+- npm
+- MongoDB running locally or through a MongoDB server
+- Git
 
----
+An Anthropic API key is optional. It is required for the Claude-powered features.
 
-## ⚙️ Installation and Setup
+## Installation
 
 ### 1. Clone the Repository
 
@@ -231,7 +148,7 @@ Before running the project, make sure you have:
 git clone https://github.com/shirinsegni/SMART-STUDY.git
 ```
 
-### 2. Open the Project Folder
+### 2. Open the Project
 
 ```bash
 cd SMART-STUDY
@@ -245,171 +162,173 @@ npm install
 
 ### 4. Configure Environment Variables
 
-Create a `.env` file from the example file.
+Create a `.env` file in the project root directory.
 
-**Windows PowerShell:**
+You can use `.env.example` as a starting point if it is included in the repository.
 
-```powershell
-Copy-Item .env.example .env
-```
-
-Edit `.env` and configure your environment variables.
+Configure the required MongoDB connection and a persistent JWT secret.
 
 Example:
 
 ```env
 PORT=3000
 MONGODB_URI=mongodb://127.0.0.1:27017/smart_study_media
-JWT_SECRET=your_private_secret
+JWT_SECRET=replace_with_a_long_random_secret
+COOKIE_SECURE=false
+MAX_UPLOAD_MB=150
 ```
 
-Never upload your real `.env` file or private API keys to GitHub.
+To enable Claude-powered features, also configure:
 
-### 5. Start MongoDB
-
-If you are using Docker:
-
-```bash
-docker compose up -d
+```env
+ANTHROPIC_API_KEY=your_anthropic_api_key
 ```
 
-If you are using MongoDB Atlas, configure your connection string in `.env`.
+Never publish your API key or commit your `.env` file to GitHub.
 
-### 6. Start the Application
+### 5. Start the Application
+
+Development mode:
 
 ```bash
 npm run dev
 ```
 
-### 7. Open the Application
+Production mode:
+
+```bash
+npm start
+```
+
+### 6. Open the Application
 
 Visit:
 
+```text
 http://localhost:3000
+```
 
-Create an account and start exploring SMART STUDY MEDIA!
+Make sure MongoDB is running before starting the application.
 
----
+## Environment Variables
 
-## 📁 Project Structure
+| Variable | Description |
+|---|---|
+| `PORT` | Application port (default: 3000) |
+| `MONGODB_URI` | MongoDB connection string |
+| `JWT_SECRET` | Secret used to sign authentication tokens |
+| `COOKIE_SECURE` | Enables secure cookies when set to `true` |
+| `MAX_UPLOAD_MB` | Maximum uploaded file size in MB (default: 150) |
+| `ANTHROPIC_API_KEY` | Optional Claude API key |
+| `ANTHROPIC_MODEL` | Claude model used for study and video-script generation |
+| `ANTHROPIC_OCR_MODEL` | Model used for OCR |
+| `ANTHROPIC_API_URL` | Anthropic API endpoint |
+| `AUTH_RATE_LIMIT` | Authentication request limit |
+| `AI_RATE_LIMIT` | AI request limit |
+| `TRUST_PROXY` | Optional trusted proxy configuration |
+
+## Project Structure
 
 ```text
 SMART-STUDY/
 │
+├── public/
+│   ├── index.html
+│   ├── app.js
+│   └── style.css
+│
 ├── server.js
 ├── package.json
 ├── package-lock.json
-├── docker-compose.yml
 ├── .env.example
-│
-└── public/
-    ├── index.html
-    ├── style.css
-    └── app.js
+├── .gitignore
+├── docker-compose.yml
+└── README.md
 ```
 
-### Main Files Description
+## API Endpoints
 
-| File | Description |
-|---|---|
-| server.js | Backend server, API routes, authentication and database management |
-| index.html | Main application structure |
-| style.css | Application design and styling |
-| app.js | Frontend logic and user interactions |
-| package.json | Project dependencies and scripts |
-| .env.example | Environment configuration template |
-| docker-compose.yml | MongoDB Docker configuration |
+The backend exposes REST API endpoints under `/api`.
 
----
-
-## 🔌 API Documentation
-
-The application provides REST API endpoints under `/api`.
+### Authentication
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/auth/register` | Create an account |
-| POST | `/auth/login` | Authenticate a user |
-| POST | `/auth/logout` | Log out |
-| GET | `/me` | Get current user information |
-| PUT | `/me/settings` | Update user settings |
-| GET | `/library` | Retrieve personal courses |
-| PUT | `/subjects/:id` | Create or update a subject |
-| PUT | `/courses/:id` | Create or update a course |
-| PUT | `/courses/:id/results` | Save quiz results |
-| PUT | `/courses/:id/file` | Upload a course file |
-| GET | `/courses/:id/file` | Retrieve or stream a file |
-| DELETE | `/courses/:id` | Delete a course |
-| DELETE | `/data` | Delete user data |
-| POST | `/ai/study` | Generate study materials |
-| POST | `/ai/ocr` | Extract text from images |
+| POST | `/api/auth/register` | Register a new account |
+| POST | `/api/auth/login` | Log in |
+| POST | `/api/auth/logout` | Log out |
+| GET | `/api/me` | Get the authenticated user |
+| PUT | `/api/me/settings` | Update user settings |
 
----
+### Library and Courses
 
-## 🔐 Security
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/library` | Retrieve subjects and courses |
+| PUT | `/api/subjects/:sid` | Create or update a subject |
+| PUT | `/api/courses/:cid` | Create or update a course |
+| DELETE | `/api/courses/:cid` | Delete a course |
+| PUT | `/api/courses/:cid/results` | Save quiz results |
+| PUT | `/api/courses/:cid/video` | Save or update an explanatory video script |
+| PUT | `/api/courses/:cid/file` | Upload a course file |
+| GET | `/api/courses/:cid/file` | Retrieve a stored course file |
 
-SMART STUDY MEDIA includes several security mechanisms:
+### Artificial Intelligence
 
-- Password hashing using bcrypt.
-- HTTP-only cookie sessions.
-- Rate limiting to reduce abusive requests.
-- Content Security Policy (CSP).
-- Origin validation.
-- Input validation.
-- Server-side protection of sensitive credentials.
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/ai/study` | Generate a study sheet and quiz |
+| POST | `/api/ai/video` | Generate an explanatory video script |
+| POST | `/api/ai/ocr` | Extract text from an image |
 
-Sensitive configuration values are stored in environment variables rather than exposed in frontend code.
+### Other
 
----
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Check application and database status |
+| DELETE | `/api/data` | Delete the authenticated user's courses and subjects |
 
-## 🧪 Testing
+## Security
 
-The following features should be tested to verify the application.
+The backend includes several security mechanisms:
 
-| Test | Expected Result |
-|---|---|
-| User Registration | Account created successfully |
-| User Login | User authenticated |
-| Course Upload | File uploaded successfully |
-| Personal Library | User's courses displayed |
-| Study Sheet Generation | Study sheet created |
-| Quiz Generation | Questions and corrections displayed |
-| Text-to-Speech | Study sheet read aloud |
-| Language Selection | Interface language updated |
-| Theme Selection | Interface theme changed |
-| Logout | User session terminated |
+- Password hashing with bcryptjs.
+- JWT-based authentication.
+- HTTP-only authentication cookies.
+- Helmet security headers and Content Security Policy.
+- Rate limiting for authentication and AI endpoints.
+- Input validation for user data and course content.
+- File type and upload size validation.
+- User-specific access to courses and uploaded files.
+- Basic Origin validation for state-changing API requests.
+- Server-side handling of the Anthropic API key.
 
-*Testing results should reflect the actual tests performed.*
+## Limitations
 
----
+- Claude-powered features require a valid Anthropic API key.
+- Without an API key, the application uses its local generation functionality where available.
+- Audio and video files can be uploaded and stored, but automatic speech transcription is not implemented in the provided backend.
+- The explanatory video feature generates scenes and narration scripts rather than rendering a complete video file.
+- Text-to-speech depends on browser speech synthesis support.
 
-## 🌍 Future Improvements
+## Future Improvements
 
-Potential improvements for future versions include:
+Possible future enhancements include:
 
-- Advanced AI-powered learning recommendations.
-- More interactive learning activities.
-- Improved course organization.
-- Additional language support.
-- Enhanced offline capabilities.
-- More advanced learning progress tracking.
+- Automatic audio and video transcription.
+- More advanced course summarization.
+- Improved quiz customization.
+- Actual video rendering from explanatory scenes.
+- Additional export formats.
+- More learning and progress-tracking tools.
 
----
-
-## 👩‍💻 Author
+## Author
 
 **CHIFA BEN SALAH**
 
-Computer Engineering Student
-
+Computer Engineering Student  
 GitHub: [@shirinsegni](https://github.com/shirinsegni)
 
----
+## License
 
-## 📄 License
-
-This project is developed for educational purposes.
-
----
-
-**SMART STUDY MEDIA — Making learning smarter, simpler, and more accessible.**
+This project is licensed under the MIT License.
